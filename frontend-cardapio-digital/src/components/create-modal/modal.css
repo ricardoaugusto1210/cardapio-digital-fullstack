@@ -1,0 +1,122 @@
+Aqui está o arquivo modal.css completo e revisado. Ele garante que o botão cancelar seja permanentemente vermelho, o botão postar seja azul, e que ambos fiquem lado a lado dentro da moldura branca sem reduzir o tamanho dos outros elementos.
+
+CSS
+
+/* Fundo escuro atrás da modal */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+/* Caixa branca da modal */
+.modal-body {
+    background-color: #ffffff;
+    padding: 32px;
+    width: 90%;
+    max-width: 480px;
+    min-height: 500px; /* Impede que a modal encolha e aperte os inputs */
+    border-radius: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-sizing: border-box;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Título da modal */
+.modal-body h2 {
+    font-size: 24px;
+    margin: 0 0 24px 0;
+    color: #333;
+    text-align: center;
+    font-family: sans-serif;
+}
+
+/* Container do Formulário */
+.input-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Cada grupo de Label + Input */
+.input-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 8px;
+    color: #555;
+    text-transform: uppercase;
+    font-family: sans-serif;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 14px;
+    border: 1.5px solid #ddd;
+    border-radius: 12px;
+    font-size: 16px;
+    background-color: #fcfcfc;
+    box-sizing: border-box;
+    color: #333;
+}
+
+/* Container dos botões lado a lado */
+.container-buttons {
+    display: flex;
+    gap: 16px;
+    width: 100%;
+    margin-top: 20px;
+}
+
+/* Estilo Base dos Botões */
+.btn-cancel, 
+.btn-secondary {
+    flex: 1;
+    padding: 16px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    text-transform: uppercase;
+    color: #ffffff; /* Texto sempre branco para leitura */
+    transition: all 0.2s ease;
+    position: static !important; /* Garante que fiquem dentro da modal */
+}
+
+/* BOTÃO CANCELAR - VERMELHO PERMANENTE */
+.btn-cancel {
+    background-color: #e63946 !important; /* Vermelho sólido */
+}
+
+.btn-cancel:hover {
+    background-color: #c1121f !important; /* Vermelho mais escuro apenas no hover */
+    transform: translateY(-2px);
+}
+
+/* BOTÃO POSTAR - AZUL PERMANENTE */
+.btn-secondary {
+    background-color: #007bff !important; /* Azul sólido */
+}
+
+.btn-secondary:hover {
+    background-color: #0056b3 !important;
+    transform: translateY(-2px);
+}
+
+/* Efeito de clique para ambos */
+.btn-cancel:active, 
+.btn-secondary:active {
+    transform: scale(0.95);
+}
