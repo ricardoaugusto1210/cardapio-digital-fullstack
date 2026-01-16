@@ -1,0 +1,32 @@
+services:
+  db:
+    image: postgres
+    container_name: cardapio-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: cardapio
+    ports:
+      - "5432:5432"
+
+  api:
+    build: ./backend-cardapio-digital
+    container_name: cardapio-api
+    restart: always
+    depends_on:
+      - db
+    environment:
+      # Aqui o 'db' é o nome do serviço do banco acima
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://db:5432/cardapio
+      - SPRING_DATASOURCE_USERNAME=postgres
+      - SPRING_DATASOURCE_PASSWORD=password
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build: ./frontend-cardapio-digital
+    container_name: cardapio-front
+    ports:
+      - "80:80" # Nginx roda na 80
+    depends_on:
+      - api
